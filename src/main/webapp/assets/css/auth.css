@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+:root{
+    --red:#E53935;
+    --border:#e9e9ee;
+    --text:#111827;
+    --muted:#6b7280;
+}
+*{
+    box-sizing:border-box
+}
+body{
+    margin:0;
+    background:#fafafa;
+    color:var(--text);
+    font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial
+}
+.auth-wrap{
+    max-width:720px;
+    margin:48px auto;
+    padding:0 16px;
+    text-align:center
+}
+.logo img{
+    width:36px;
+    height:36px
+}
+.logo h1{
+    margin:8px 0 2px;
+    font-weight:600;
+    font-size:36px
+}
+.logo .subtitle{
+    margin:0 0 20px;
+    color:var(--muted)
+}
+.card{
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:24px;
+    text-align:left;
+    box-shadow:0 10px 30px rgba(0,0,0,.04)
+}
+label{
+    display:block;
+    margin:12px 0 6px;
+    font-weight:600
+}
+input,select{
+    width:100%;
+    padding:12px 14px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    font:inherit
+}
+.btn-primary{
+    margin-top:16px;
+    width:100%;
+    padding:12px 14px;
+    border:0;
+    border-radius:10px;
+    background:var(--red);
+    color:#fff;
+    font-weight:600;
+    cursor:pointer
+}
+.row{
+    display:flex;
+    gap:12px;
+    align-items:center
+}
+.between{
+    justify-content:space-between
+}
+.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px
+}
+@media(max-width:720px){
+    .grid{
+        grid-template-columns:1fr
+    }
+}
+.link{
+    color:#ef4444;
+    text-decoration:none
+}
+.muted{
+    color:var(--muted)
+}
+.center{
+    text-align:center
+}
+.check{
+    display:flex;
+    gap:8px;
+    align-items:center;
+    margin-top:10px
+}
+.alert{
+    background:#fee2e2;
+    border:1px solid #fecaca;
+    color:#b91c1c;
+    padding:10px 12px;
+    border-radius:10px;
+    margin-bottom:8px
+}
+.or{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin:16px 0;
+    color:var(--muted)
+}
+.or:before,.or:after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:var(--border)
+}

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="2.2" xmlns="http://xmlns.jcp.org/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/persistence http://xmlns.jcp.org/xml/ns/persistence/persistence_2_2.xsd">
+  <persistence-unit name="bloodlinkPU" transaction-type="RESOURCE_LOCAL">
+    <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+    <class>com.bloodlink.model.User</class>
+    <class>com.bloodlink.model.Hospital</class>
+    <class>com.bloodlink.model.DonorProfile</class>
+    <class>com.bloodlink.model.Appointment</class>
+    <class>com.bloodlink.model.Donation</class>
+    <class>com.bloodlink.model.BloodInventory</class>
+    <class>com.bloodlink.model.BloodBag</class>
+    <class>com.bloodlink.model.BloodRequest</class>
+    <class>com.bloodlink.model.DonationRecord</class>
+    <class>com.bloodlink.model.TransferRequest</class>
+    <class>com.bloodlink.model.TransferEvent</class>
+    <class>com.bloodlink.model.Notification</class>
+    <class>com.bloodlink.model.LoginAudit</class>
+    <class>com.bloodlink.model.BagActionLog</class>
+    <class>com.bloodlink.model.RequestAudit</class>
+    <exclude-unlisted-classes>false</exclude-unlisted-classes>
+    <properties>
+      <!-- SQL Server (Production) -->
+      <property name="javax.persistence.jdbc.url" value="jdbc:sqlserver://localhost:1433;databaseName=bloodlink;encrypt=false;trustServerCertificate=true"/>
+      <property name="javax.persistence.jdbc.user" value="sa"/>
+      <property name="javax.persistence.jdbc.driver" value="com.microsoft.sqlserver.jdbc.SQLServerDriver"/>
+      <property name="javax.persistence.jdbc.password" value="123"/>
+      <property name="hibernate.dialect" value="org.hibernate.dialect.SQLServerDialect"/>
+      <property name="hibernate.hbm2ddl.auto" value="update"/>
+      <property name="hibernate.show_sql" value="false"/>
+      <property name="hibernate.format_sql" value="true"/>
+    </properties>
+  </persistence-unit>
+</persistence>

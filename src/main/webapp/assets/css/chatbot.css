@@ -1,0 +1,26 @@
+#bl-chat-btn {
+  position: fixed; right: 24px; bottom: 24px; z-index: 1055;
+  width: 56px; height: 56px; border-radius: 50%; border: 0;
+  background:#e11d48; color:#fff; box-shadow:0 10px 24px rgba(0,0,0,.15);
+}
+#bl-chat-panel {
+  position: fixed; right: 24px; bottom: 92px; z-index: 1055;
+  width: 360px; max-width: 92vw; height: 520px; display:none;
+  background:#fff; border-radius:16px; box-shadow:0 18px 48px rgba(2,8,23,.25);
+  overflow:hidden; display:flex; flex-direction:column;
+}
+#bl-chat-header{ background:#e11d48; color:#fff; padding:12px 16px; font-weight:700; }
+#bl-chat-body{ padding:12px; overflow:auto; flex:1; background:#fafafa; }
+.bl-msg{ margin:8px 0; display:flex; }
+.bl-msg.bot{ justify-content:flex-start; }
+.bl-msg.user{ justify-content:flex-end; }
+.bl-bubble{
+  max-width:76%; padding:10px 12px; border-radius:12px;
+  background:#fff; border:1px solid #eef2f7; font-size:14px;
+}
+.bl-msg.bot .bl-bubble{ background:#fff; }
+.bl-msg.user .bl-bubble{ background:#DCF5FF; border-color:#bfe9ff; }
+#bl-chat-input{ display:flex; gap:8px; padding:10px; border-top:1px solid #eee; background:#fff;}
+#bl-chat-input input{ flex:1; border:1px solid #e5e7eb; border-radius:999px; padding:10px 14px; }
+#bl-qrs{ display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;}
+#bl-qrs button{ border:1px solid #e5e7eb; background:#fff; border-radius:999px; padding:6px 10px; font-size:12px;}

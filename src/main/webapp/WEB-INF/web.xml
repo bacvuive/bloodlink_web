@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app version="6.0" xmlns="https://jakarta.ee/xml/ns/jakartaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd">
+    <display-name>BloodLink</display-name>
+    <!-- ========= Welcome ========= -->
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
+    <!-- ========= Session ========= -->
+    <servlet-mapping>
+        <servlet-name>HospitalCrudServlet</servlet-name>
+        <url-pattern>/HospitalCrudServlet</url-pattern>
+    </servlet-mapping>
+    <session-config>
+        <!-- thời gian session (phút) -->
+        <session-timeout>30</session-timeout>
+    </session-config>
+    <!-- ========= Servlets ========= -->
+    <!-- Chatbot API -->
+    <servlet>
+        <servlet-name>ChatServlet</servlet-name>
+        <servlet-class>com.bloodlink.web.api.ChatServlet</servlet-class>
+        <!-- <async-supported>true</async-supported> -->
+    </servlet>
+    <servlet>
+        <servlet-name>HospitalCrudServlet</servlet-name>
+        <servlet-class>com.bloodlink.web.HospitalCrudServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ChatServlet</servlet-name>
+        <url-pattern>/api/chat</url-pattern>
+    </servlet-mapping>
+    <!-- Login/Register/Logout dùng @WebServlet trên lớp, không cấu hình lặp tại web.xml -->
+    <!-- ========= Filters ========= -->
+    <filter>
+        <filter-name>AuthFilter</filter-name>
+        <filter-class>com.bloodlink.filter.AuthFilter</filter-class>
+    </filter>
+    <!-- ========= JSP config (UTF-8) ========= -->
+    <jsp-config>
+        <jsp-property-group>
+            <url-pattern>*.jsp</url-pattern>
+            <page-encoding>UTF-8</page-encoding>
+            <scripting-invalid>false</scripting-invalid>
+            <!-- KHÔNG dùng include-prelude/coda rỗng để tránh lỗi -->
+        </jsp-property-group>
+    </jsp-config>
+    <!-- ========= Error pages (tuỳ chọn) =========
+  <error-page>
+    <error-code>404</error-code>
+    <location>/error/404.jsp</location>
+  </error-page>
+  <error-page>
+    <error-code>500</error-code>
+    <location>/error/500.jsp</location>
+  </error-page>
+  -->
+</web-app>

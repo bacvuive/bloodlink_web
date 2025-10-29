@@ -1,0 +1,29 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+
+<nav class="navbar navbar-expand-lg navbar-light navbar-bl sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="${ctx}/" aria-label="BloodLink Home">
+      <img src="${ctx}/picture/logo-bloodlink.png" alt="BloodLink">
+      <span class="brand-word">BloodLink</span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navGuest">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div id="navGuest" class="collapse navbar-collapse">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link ${uri==ctx.concat('/')?'active':''}" href="${ctx}/">Trang chủ</a></li>
+        <li class="nav-item"><a class="nav-link ${fn:startsWith(uri, ctx.concat('/requests'))?'active':''}" href="${ctx}/requests">Yêu cầu máu</a></li>
+        <li class="nav-item"><a class="nav-link ${fn:startsWith(uri, ctx.concat('/donors'))?'active':''}" href="${ctx}/donors">Tìm người hiến</a></li>
+        <li class="nav-item"><a class="nav-link ${fn:startsWith(uri, ctx.concat('/centers'))?'active':''}" href="${ctx}/centers">Bản đồ máu</a></li>
+        <li class="nav-item"><a class="nav-link ${fn:startsWith(uri, ctx.concat('/education'))?'active':''}" href="${ctx}/education">Giáo dục</a></li>
+        <li class="nav-item"><a class="nav-link ${fn:startsWith(uri, ctx.concat('/community'))?'active':''}" href="${ctx}/community">Cộng đồng</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-2">
+        <a class="btn btn-sm btn-outline-secondary" href="${ctx}/login">Đăng nhập</a>
+        <a class="btn btn-sm btn-pill-red" href="${ctx}/register">Đăng ký</a>
+      </div>
+    </div>
+  </div>
+</nav>

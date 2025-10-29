@@ -1,0 +1,39 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<nav class="navbar navbar-expand-lg navbar-light navbar-bl sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="${ctx}/admin">
+      <img src="${ctx}/picture/logo-bloodlink.png" alt="BloodLink">
+      <span class="brand-word">BloodLink</span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navAdmin">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div id="navAdmin" class="collapse navbar-collapse">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link ${fn:startsWith(uri, ctx.concat('/admin/users'))?'active':''}" href="${ctx}/admin/users">Người dùng</a></li>
+        <li class="nav-item"><a class="nav-link ${fn:startsWith(uri, ctx.concat('/admin/requests'))?'active':''}" href="${ctx}/admin/requests">Yêu cầu</a></li>
+        <li class="nav-item"><a class="nav-link ${fn:startsWith(uri, ctx.concat('/admin/settings'))?'active':''}" href="${ctx}/admin/settings">Cấu hình</a></li>
+      </ul>
+
+      <div class="dropdown">
+        <button class="btn btn-light border dropdown-toggle d-flex align-items-center gap-2" data-bs-toggle="dropdown">
+          <i class="bi bi-shield-lock"></i>
+          <span class="d-none d-sm-inline">${sessionScope.authUser.fullName}</span>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item" href="${ctx}/admin"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a></li>
+          <li><a class="dropdown-item" href="${ctx}/profile"><i class="bi bi-person-gear me-2"></i>Hồ sơ</a></li>
+          <li><a class="dropdown-item" href="${ctx}/notifications"><i class="bi bi-bell me-2"></i>Thông báo</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li>
+            <form method="post" action="${ctx}/logout">
+              <button type="submit" class="dropdown-item text-danger"><i class="bi bi-box-arrow-right me-2"></i>Đăng xuất</button>
+            </form>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</nav>

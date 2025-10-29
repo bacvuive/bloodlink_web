@@ -1,0 +1,211 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+
+<!-- FOOTER (JSPF fragment) – giữ đầy đủ Bootstrap JS + Chatbot như bản cũ -->
+<style>
+  .bl-footer{
+    background:#0f172a; /* navy-900 */
+    color:#c6d3e1;
+    font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji",sans-serif;
+  }
+  .bl-footer a{ color:#c6d3e1; text-decoration:none }
+  .bl-footer a:hover{ color:#fff }
+  .bl-footer .brand img{height:28px}
+  .bl-footer .brand strong{font-weight:800; margin-left:.4rem}
+
+  .bl-foot-title{
+    color:#e2e8f0; font-weight:800; margin-bottom:.75rem;
+  }
+  .bl-sns{
+    display:flex; gap:.6rem; margin-top:1rem;
+  }
+  .bl-sns .btn-sns{
+    width:40px;height:40px;border-radius:999px;border:1px solid rgba(255,255,255,.08);
+    display:inline-flex; align-items:center; justify-content:center;
+    background:#111827; color:#e5e7eb;
+  }
+  .bl-sns .btn-sns:hover{ background:#1f2937 }
+
+  .bl-foot-hr{ border-color:rgba(255,255,255,.08) }
+
+  .bl-foot-bottom{
+    color:#9fb0c5; font-size:.925rem;
+  }
+  .bl-foot-bottom a{ color:#9fb0c5 }
+  .bl-foot-bottom a:hover{ color:#fff }
+
+  .bl-foot-list{ list-style:none; padding-left:0; margin:0 }
+  .bl-foot-list li{ margin:.45rem 0 }
+  .bl-foot-ico{ width:22px; display:inline-flex; justify-content:center; margin-right:.4rem; color:#ef4444 }
+
+  @media (max-width: 991.98px){
+    .bl-foot-bottom{ text-align:center }
+  }
+</style>
+
+<footer class="bl-footer pt-5 pb-4 mt-5">
+  <div class="container">
+    <div class="row g-4">
+      <!-- Brand + intro -->
+      <div class="col-lg-5">
+        <div class="brand d-inline-flex align-items-center mb-3">
+          <img src="${pageContext.request.contextPath}/picture/logo-bloodlink.png" alt="BloodLink">
+          <strong>BloodLink</strong>
+        </div>
+        <p class="mb-2">
+          Nền tảng kết nối người hiến máu và người cần máu khẩn cấp.<br/>
+          Cùng nhau tạo nên một cộng đồng cứu sống ý nghĩa.
+        </p>
+
+        <div class="bl-sns">
+          <a class="btn-sns" href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a class="btn-sns" href="#" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
+          <a class="btn-sns" href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a class="btn-sns" href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+
+      <!-- Quick links -->
+      <div class="col-lg-3">
+        <div class="bl-foot-title">Liên kết nhanh</div>
+        <ul class="bl-foot-list">
+          <li><a href="${pageContext.request.contextPath}/index.jsp">Trang chủ</a></li>
+          <li><a href="#vi-sao">Tính năng</a></li>
+          <li><a href="#quy-trinh">Cách hoạt động</a></li>
+          <li><a href="${pageContext.request.contextPath}/requests">Khẩn cấp</a></li>
+          <li><a href="#lien-he">Liên hệ</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="col-lg-4">
+        <div class="bl-foot-title">Liên hệ</div>
+        <ul class="bl-foot-list">
+          <li>
+            <span class="bl-foot-ico"><i class="bi bi-telephone-fill"></i></span>
+            <strong>Hotline 24/7</strong><br/>
+            <a href="tel:+84917849617">0917849617</a>
+          </li>
+          <li>
+            <span class="bl-foot-ico"><i class="bi bi-envelope-fill"></i></span>
+            <strong>Email</strong><br/>
+            <a href="mailto:bacmtp1104@gmail.com">bacmtp1104@gmail.com</a>
+          </li>
+          <li>
+            <span class="bl-foot-ico"><i class="bi bi-geo-alt-fill"></i></span>
+            <strong>Địa chỉ</strong><br/>
+            Đại học FPT, Đà Nẵng, Việt Nam
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="bl-foot-hr my-4"/>
+
+    <div class="d-flex flex-column flex-lg-row justify-content-between align-items-center gap-2 bl-foot-bottom">
+      <div>© <%= java.time.Year.now() %> BloodLink. Tất cả quyền được bảo lưu.</div>
+      <div class="d-flex gap-4">
+        <a href="#">Chính sách bảo mật</a>
+        <a href="#">Điều khoản sử dụng</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Bootstrap Bundle (giữ nguyên như bản cũ) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Chatbot styles (không bỏ) -->
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/chatbot.css"/>
+
+<!-- Chatbot trigger -->
+<button id="bl-chat-btn" title="Hỗ trợ" type="button" aria-label="Mở chatbot">
+  <i class="bi bi-chat-dots-fill"></i>
+</button>
+
+<!-- Chatbot panel -->
+<div id="bl-chat-panel" aria-live="polite" role="dialog" aria-label="BloodLink Assistant" style="display:none">
+  <div id="bl-chat-header" class="d-flex justify-content-between align-items-center">
+    <div><i class="bi bi-robot me-2"></i>BloodLink Assistant</div>
+    <button class="btn btn-sm btn-light" id="bl-close" type="button" aria-label="Đóng">×</button>
+  </div>
+  <div id="bl-chat-body"></div>
+  <div id="bl-chat-input">
+    <input id="bl-input" placeholder="Nhập tin nhắn..." aria-label="Nội dung tin nhắn"/>
+    <button class="btn btn-danger rounded-pill" id="bl-send" type="button">
+      <i class="bi bi-send"></i>
+    </button>
+  </div>
+</div>
+
+<!-- Chatbot script (giữ nguyên logic cũ) -->
+<script>
+(function(){
+  const base   = '${pageContext.request.contextPath}';
+  const btn    = document.getElementById('bl-chat-btn');
+  const panel  = document.getElementById('bl-chat-panel');
+  const body   = document.getElementById('bl-chat-body');
+  const input  = document.getElementById('bl-input');
+  const send   = document.getElementById('bl-send');
+  const closeB = document.getElementById('bl-close');
+
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, function(m){
+      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]);
+    });
+  }
+  function add(role, html){
+    const row = document.createElement('div');
+    row.className = 'bl-msg ' + role;
+    row.innerHTML = '<div class="bl-bubble">' + html + '</div>';
+    body.appendChild(row);
+    body.scrollTop = body.scrollHeight;
+  }
+  function setQuickReplies(qrs){
+    let box = document.getElementById('bl-qrs');
+    if (box) box.remove();
+    if (!qrs || !qrs.length) return;
+    box = document.createElement('div'); box.id='bl-qrs';
+    qrs.forEach(function(q){
+      const b = document.createElement('button');
+      b.type='button'; b.textContent = q.title;
+      b.onclick = function(){ userSend(q.title, q.payload); };
+      box.appendChild(b);
+    });
+    body.appendChild(box); body.scrollTop = body.scrollHeight;
+  }
+  async function callApi(text, payload){
+    const res = await fetch(base + '/api/chat', {
+      method:'POST',
+      headers:{'Content-Type':'application/json; charset=UTF-8'},
+      body: JSON.stringify({ text:(payload||text||'') })
+    });
+    if (!res.ok) {
+      const t = await res.text();
+      throw new Error('HTTP ' + res.status + ' – ' + t.slice(0,200));
+    }
+    return res.json();
+  }
+  function show(res){
+    (res.messages || []).forEach(function(m){
+      add(m.role, m.html);
+      setQuickReplies(m.quickReplies);
+    });
+  }
+  async function greet(){
+    try { const r = await callApi('', ''); show(r); }
+    catch(e){ add('bot', '<i>Lỗi: ' + escapeHtml(e.message) + '</i>'); }
+  }
+  async function userSend(text, payload){
+    add('user', escapeHtml(text));
+    try { const r = await callApi(text, payload); show(r); }
+    catch(e){ add('bot', '<i>Lỗi: ' + escapeHtml(e.message) + '</i>'); }
+  }
+  btn.onclick    = function(){ panel.style.display='flex'; btn.style.display='none'; if(!panel.dataset.started){ greet(); panel.dataset.started=1; } };
+  closeB.onclick = function(){ panel.style.display='none'; btn.style.display='inline-block'; };
+  send.onclick   = function(){ const t = input.value.trim(); if(!t) return; input.value=''; userSend(t); };
+  input.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); send.click(); } });
+
+  // Tự mở sau 1.2s (giữ nguyên)
+  setTimeout(function(){ btn.click(); }, 1200);
+})();
+</script>

@@ -1,0 +1,1 @@
+package com.bloodlink.dto; import jakarta.validation.constraints.*; import java.time.LocalDateTime; public class EmergencyRequestDTO { @NotBlank public String bloodTypeNeeded; @Min(1) public int unitsNeeded; public String locationText; public Double lat; public Double lon; public LocalDateTime needBy; }
